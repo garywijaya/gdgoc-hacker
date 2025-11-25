@@ -1,0 +1,574 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f5;
+}
+
+.top-bar {
+  background: #23856D;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.top-bar .contact span {
+  margin-right: 30px;
+}
+
+.top-bar .promo {
+  font-weight: bold;
+}
+
+.top-bar .social img {
+  width: 20px;
+  margin-left: 30px;
+   transform: translateX(-10px);
+}
+
+.navbar {
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.actions img {
+  width: 20px;
+}
+
+.badge {
+  background: red;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  position: relative;
+  top: -10px;
+  left: -10px;
+}
+
+.book-section {
+  padding: 32px;
+  background: #fff;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.book-card {
+  background: #f0f0f0;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.book-card img {
+  width: 120px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.book-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.featured-book {
+  padding: 32px;
+  background: #fff;
+}
+
+.product {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.product-image img {
+  width: 300px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-details {
+  flex: 1;
+  max-width: 600px;
+}
+
+.product-details h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.category {
+  color: #666;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 24px;
+  color: #4caf50;
+  margin-bottom: 8px;
+}
+
+.stock {
+  color: #2e7d32;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.description {
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.meta {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.meta li {
+  margin-bottom: 4px;
+}
+
+.actions button {
+  margin-right: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.buy-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+.wishlist-btn {
+  background-color: #f8f8f8;
+  color: #333;
+}
+
+.cart-btn {
+  background-color: #2196f3;
+  color: white;
+}
+
+.book-label {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.book-label .tag {
+  display: inline-block;
+  background: #e0e0e0;
+  color: #333;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  margin-right: 8px;
+}
+
+.book-label .book-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.book-label .book-price {
+  font-size: 20px;
+  color: #4caf50;
+  margin-top: 4px;
+}
+
+.book-label {
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.oval-background {
+  background: #e0e0e0;
+  padding: 24px 32px;
+  border-radius: 100px;
+  display: inline-block;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.oval-background .tag {
+  display: inline-block;
+  background: #ccc;
+  color: #333;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  margin: 0 4px 8px;
+}
+
+.oval-background .book-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.oval-background .book-price {
+  font-size: 20px;
+  color: #4caf50;
+}
+
+/* Matikan background abu-abu ganda */
+.featured-book,
+.product,
+.product-image {
+  background: transparent;
+}
+
+/* Definisikan oval yang ingin dipakai (hanya satu) */
+.oval-background {
+  position: relative;         /* gunakan absolute kalau mau overlap dengan image */
+  margin: 0 auto;
+  background: #f0f0f0;        /* warna abu-abu yang Anda mau */
+  border-radius: 999px;       /* buat oval */
+  width: 420px;               /* sesuaikan ukuran */
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  z-index: 1;
+}
+
+/* Pastikan teks & tag berada di atas oval */
+.oval-background .tag,
+.oval-background .book-title,
+.oval-background .price {
+  position: relative;
+  z-index: 2;
+}
+
+/* Jika gambar featured harus tetap terlihat di depan, beri z-index lebih tinggi */
+.product-image img {
+  position: relative;
+  z-index: 3;
+  max-width: 160px; /* sesuaikan */
+}
+
+
+/* Featured product layout: image left, info right */
+.featured-book {
+  padding: 40px 20px;
+}
+
+.featured-book .product {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: transparent; /* pastikan tidak ada background abu-abu ganda */
+  padding: 0;
+  box-shadow: none;
+}
+
+/* Left: image */
+.product-image {
+  flex: 0 0 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+.product-image img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(18, 38, 63, 0.08);
+}
+
+/* Right: info (replace oval look with plain container) */
+.oval-background { display: none !important; }
+
+/* Featured product layout: image left, details right */
+.featured-book { padding: 40px 20px; }
+.featured-book .product {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: transparent;
+  padding: 0;
+}
+
+/* Left image */
+.product-image {
+  flex: 0 0 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-image img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(18,38,63,0.08);
+}
+
+/* Right details */
+.product-details {
+  flex: 1 1 55%;
+}
+.tags { margin-bottom: 12px; }
+.tag {
+  display: inline-block;
+  background: #bbbbbb;
+  color: #333;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-right: 8px;
+}
+
+.featured-book .product-details {
+  margin-left: 500px; /* Dorong ke kanan sejauh 500px */
+  padding-left: 40px;
+}
+
+.featured-book .product-details {
+  margin-top: -440px; /* Dorong ke atas */
+  padding-top: 0;
+}
+
+/* Title/price/stock styling */
+.book-title { font-size: 30px; margin: 6px 0 8px; color:#0f2740; font-weight:700; }
+.price { font-size:22px; color:#21a55a; margin:0 0 10px; font-weight:700; }
+.stock { margin-bottom:12px; color:#4aa3ff; font-weight:600; }
+.in-stock { color:#0b84ff; font-weight:600; }
+
+/* Description/meta/actions */
+.description { color:#6b7280; line-height:1.6; margin-bottom:16px; max-width:520px; }
+.meta { list-style:none; padding:0; margin:0 0 16px; color:#39424a; }
+.meta li { margin-bottom:6px; font-size:14px; }
+.featured-book .actions { display:flex; gap:12px; margin-top:12px; }
+
+/* Responsive: stack vertically on small screens */
+@media (max-width: 880px) {
+  .featured-book .product { flex-direction: column; align-items: center; }
+  .product-image, .product-details { width: 100%; flex: unset; }
+  .product-image img { max-width: 320px; }
+  .product-details { text-align: center; }
+  .meta { text-align: center; }
+}
+
+.reading-list { max-width:1100px; margin:40px auto; padding:0 20px; }
+.reading-list h2 { font-size:22px; margin-bottom:18px; color:#0f2740; }
+.reading-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap:18px;
+  align-items:start;
+}
+.reading-card {
+  background:#fff; padding:12px; border-radius:6px; box-shadow:0 6px 18px rgba(18,38,63,0.06); text-align:left;
+}
+.reading-card img { width:100%; height:200px; object-fit:cover; border-radius:4px; margin-bottom:8px; }
+.reading-card h4{ margin:6px 0; font-size:15px; }
+.reading-card .category{ color:#8b97a2; font-size:13px; margin-bottom:8px; }
+.reading-card .price .new{ color:#21a55a; font-weight:700; }
+.reading-card button{ margin-top:10px; background:#ff6b6b; color:#fff; border:0; padding:8px 10px; border-radius:6px; cursor:pointer; }
+
+/* Tombol Add to Reading List */
+.add-reading {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease;
+  font-weight: 600;
+}
+.add-reading:hover { transform: translateY(-1px); }
+
+/* Saat sudah ada di list — warna berbeda (Remove state) */
+.add-reading.in-list {
+  background: #ff6b6b;
+  color: #fff;
+}
+
+/* Opsi: lebih kecil di grid kartu */
+.book-card .add-reading {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+
+/* wishlist styling */
+.wishlist-btn {
+  background: transparent;
+  border: 1px solid #eee;
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.wishlist-btn .heart { font-size: 16px; line-height:1; }
+
+/* active (in list) -> red heart */
+.wishlist-btn.in-list {
+  color: #ff3b30;
+  border-color: rgba(255,59,48,0.12);
+  background: rgba(255,59,48,0.06);
+}
+
+/* navbar heart image: default desaturated */
+.actions .wishlist-link img {
+  width: 20px; height: 20px;
+  transition: filter .12s ease, transform .12s ease;
+  filter: grayscale(1) brightness(.9);
+}
+/* when active, remove filter to show colored image (or look more prominent) */
+.actions .wishlist-link.active img {
+  filter: none;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  /* Navbar jadi kolom */
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .actions {
+    margin-top: 12px;
+  }
+
+  /* Featured book jadi vertikal */
+  .product {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-image img {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .product-details {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* Grid buku lebih sederhana */
+  .book-grid {
+    grid-template-columns: 1fr 1fr; /* 2 kolom di tablet */
+  }
+}
+
+@media (max-width: 480px) {
+  /* Grid buku jadi 1 kolom di HP kecil */
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu {
+    display: none; /* bisa diganti hamburger menu */
+  }
+}
+
+.load-more-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#loadMoreBtn {
+  padding: 10px 20px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+#loadMoreBtn:hover {
+  background: #333;
+}
+
+.api-info {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 10px;
+  opacity: 0.7;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}

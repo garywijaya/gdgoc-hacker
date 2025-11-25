@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookstar</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+
+<body>
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,  // durasi animasi
+      once: false      // animasi hanya muncul sekali
+    });
+  </script>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="contact">
+      <span>(225) 555-0118</span>
+      <span>michelle.rivera@example.com</span>
+      <span class="promo">Follow Us and get a chance to win 80% off</span>
+    </div>
+    <div class="social">
+         <span>Follow Us:</span>
+      <a href="#"><img src="assets/insta.png" alt="Instagram" /></a>
+      <a href="#"><img src="assets/youtube.png" alt="YouTube" /></a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">Bookstar</div>
+    <ul class="menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Pages</a></li>
+    </ul>
+    <div class="actions">
+      <a href="#">Login / Register</a>
+      <a href="#"><img src="assets/cart.png" alt="Cart" /></a>
+      <a href="#"><img src="assets/heart.png" alt="Wishlist" /><span class="badge">1</span></a>
+    </div>
+  </nav>
+
+  <section class="featured-book"></section>
+  <div class="product" data-aos="fade-right">
+    <div class="product-image">
+      <img src="assets/book-cover.png" alt="Beyond the Stars" />
+    </div>
+
+    <div class="product-details" data-aos="fade-left">
+      <div class="tags">
+        <span class="tag">Self Improvement</span>
+        <span class="tag">Technology</span>
+      </div>
+
+      <h1 class="book-title">Beyond the Stars</h1>
+      <p class="price">$1,139.33</p>
+      <p class="stock">Availability: <span class="in-stock">In Stock</span></p>
+
+      <p class="description">
+        Met minim Mollie non desert Alamo est sit cliquey dolor do met sent. RELIT official consequent door ENIM RELIT Mollie. Excitation venial consequent sent nostrum met. Author: Marcus Pson
+      </p>
+
+      <ul class="meta">
+        <li>Pages: 328</li>
+        <li>Publisher: Noir House Books</li>
+        <li>ISBN: 978-1-234567-90-6</li>
+        <li>Published: January 20, 2024</li>
+        <li>Author: Marcus Pson</li>
+      </ul>
+
+      <div class="actions">
+        <button class="buy-btn">Buy Now</button>
+        <button class="wishlist-btn" data-id="123">
+  <span class="heart">♡</span> Wishlist
+</button>
+
+        <button class="cart-btn">🛒 Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+ <section class="reading-list">
+    <h2>Your Reading List</h2>
+    <div class="reading-grid"></div>
+  </section>
+
+  <!-- Book List Section -->
+   <!-- Book List Section -->
+  <section class="book-section" data-aos="fade-up">
+    <h2>Books For You</h2>
+    <div class="book-grid"></div>
+
+    <!-- NEW: Load More Button -->
+    <div class="load-more-container">
+      <button id="loadMoreBtn">Load More</button>
+    </div>
+
+    <!-- NEW: API source info -->
+    <p class="api-info">Books are fetched from Bookstar API Service.</p>
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 Bookstar. All rights reserved.</p>
+  </footer>
+
+  <!-- Script -->
+
+  <script>
+    const DEFAULT_COVER = 'assets/book-cover1.jpeg';
+   function resolveCoverField(book) {
+  const cand =
+    book.cover ||
+    book.image ||
+    book.thumbnail ||
+    book.cover_url ||
+    book.images ||
+    book.photos ||
+    book.gambar ||
+    '';
+  let url = '';
+  if (!cand) return 'assets/book-cover1.jpeg'; // Langsung return default jika tidak ada
+  
+  if (Array.isArray(cand) && cand.length) {
+    const first = cand[0];
+    url = typeof first === 'string' ? first : (first && (first.url || first.path)) || '';
+  } else if (typeof cand === 'string') {
+    url = cand;
+  } else if (typeof cand === 'object') {
+    url = cand.url || cand.path || cand[0] || '';
+  }
+  
+  url = (url || '').toString().trim();
+  
+  // Jika url kosong, return default
+  if (!url) return 'assets/book-cover1.jpeg';
+  
+  if (url && !/^https?:\/\//i.test(url)) {
+    const base = 'https://bukuacak-9bdcb4ef2605.herokuapp.com';
+    url = base + (url.startsWith('/') ? url : '/' + url);
+  }
+  return url.replace(/^http:\/\//i, 'https://');
+}
+
+    // Reading list in localStorage
+    const RL_KEY = 'readingListIds';
+    function getReadingList() {
+      try { return JSON.parse(localStorage.getItem(RL_KEY)) || []; } catch { return []; }
+    }
+    function saveReadingList(arr){ localStorage.setItem(RL_KEY, JSON.stringify(arr)); }
+    function isInReadingList(id){ return !!id && getReadingList().includes(id); }
+    function toggleReadingList(id){
+      if (!id) return;
+      const list = getReadingList();
+      const idx = list.indexOf(id);
+      if (idx === -1) list.push(id); else list.splice(idx,1);
+      saveReadingList(list);
+      renderReadingList();
+      updateAddButtons();
+    }
+
+    // render reading list (fetch details by id)
+    async function renderReadingList() {
+      const container = document.querySelector('.reading-grid');
+      if (!container) return;
+      container.innerHTML = '';
+      const ids = getReadingList();
+      if (!ids || ids.length === 0) {
+        container.innerHTML = '<p>No books in your reading list.</p>';
+        return;
+      }
+      const promises = ids.map(id =>
+        fetch(`https://bukuacak-9bdcb4ef2605.herokuapp.com/api/v1/book/${id}`)
+          .then(r => r.ok ? r.json() : null).catch(()=>null)
+      );
+      const books = await Promise.all(promises);
+      books.forEach(book => {
+        if (!book) return;
+        const cover = resolveCoverField(book) || 'https://via.placeholder.com/220x300';
+        const card = document.createElement('div');
+        card.className = 'reading-card';
+        card.innerHTML = `
+          <img src="${cover}" alt="${(book.title||'No title')}" onerror="this.onerror=null;this.src='https://via.placeholder.com/220x300'">
+          <h4>${book.title || ''}</h4>
+          <p class="category">${book.genre || ''}</p>
+          <p class="price"><span class="new">${book.price != null ? '$'+book.price : ''}</span></p>
+          <button class="remove-reading" data-id="${book._id || book.id || ''}">Remove</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // update "Add to Reading List" buttons in book-grid
+    function updateAddButtons(){
+    document.querySelectorAll('.add-reading').forEach(btn => {
+      const id = btn.dataset.id || '';
+      const inList = isInReadingList(id);
+      btn.textContent = inList ? 'Remove from List' : 'Add to Reading List';
+      if (inList) btn.classList.add('in-list'); else btn.classList.remove('in-list');
+    });
+  }
+
+    // fetch & render main book grid (with add button)
+    async function getBooks() {
+      try {
+        const res = await fetch("https://bukuacak-9bdcb4ef2605.herokuapp.com/api/v1/book?sort=newest&page=1");
+        if (!res.ok) {
+          document.querySelector(".book-grid").innerHTML = "<p>Gagal memuat buku (server error).</p>";
+          return;
+        }
+        const data = await res.json();
+        const books = Array.isArray(data) ? data : (data.data || data.books || []);
+        const container = document.querySelector(".book-grid");
+        container.innerHTML = "";
+        if (!books || books.length === 0) {
+          container.innerHTML = "<p>Tidak ada buku untuk ditampilkan.</p>";
+          return;
+        }
+        books.forEach(book => {
+          const id = book._id || book.id || '';
+          const coverUrl = resolveCoverField(book);
+          const card = document.createElement("div");
+          card.className = "book-card";
+           card.setAttribute("data-aos", "fade-up");
+          card.innerHTML = `
+            <img src="${coverUrl}" alt="${(book.title || 'No title').replace(/"/g,'')}" onerror="this.onerror=null;this.src='https://via.placeholder.com/150x220';" />
+            <h3>${book.title || 'Untitled'}</h3>
+            <p>${book.genre || ''}</p>
+            <p>${book.price != null ? '$' + book.price : ''}</p>
+            <button class="add-reading" data-id="${id}">${isInReadingList(id) ? 'Remove from List' : 'Add to Reading List'}</button>
+          `;
+          container.appendChild(card);
+        });
+        updateAddButtons();
+      } catch (err) {
+        console.error("Error fetching books:", err);
+        document.querySelector(".book-grid").innerHTML = "<p>Terjadi kesalahan saat memuat buku.</p>";
+      }
+    }
+
+    // delegate clicks for add/remove
+    document.addEventListener('click', (e)=>{
+      const add = e.target.closest('.add-reading');
+      if (add) { toggleReadingList(add.dataset.id); return; }
+      const rem = e.target.closest('.remove-reading');
+      if (rem) { toggleReadingList(rem.dataset.id); return; }
+    });
+
+    // init
+    getBooks();
+    renderReadingList();
+  </script>
+</body>
+</html>
